@@ -23,11 +23,35 @@ namespace_imports = [
 blob_fixups: blob_fixups_user_type = {
     'system/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so')
+        .clear_symbol_version('add_camera_metadata_entry')
+        .clear_symbol_version('allocate_copy_camera_metadata_checked')
+        .clear_symbol_version('find_camera_metadata_entry')
+        .clear_symbol_version('free_camera_metadata')
+        .clear_symbol_version('get_camera_metadata_size')
+        .clear_symbol_version('get_camera_metadata_vendor_id')
+        .clear_symbol_version('get_local_camera_metadata_tag_type')
+        .clear_symbol_version('update_camera_metadata_entry')
         .sig_replace('08 AD 40 F9', '08 A9 40 F9'),
     'system/lib64/libcamera_mianode_jni.xiaomi.so': blob_fixup()
-        .add_needed('libgui_shim_miuicamera.so'),
+        .add_needed('libgui_shim_miuicamera.so')
+        .clear_symbol_version('add_camera_metadata_entry')
+        .clear_symbol_version('allocate_copy_camera_metadata_checked')
+        .clear_symbol_version('find_camera_metadata_entry')
+        .clear_symbol_version('free_camera_metadata')
+        .clear_symbol_version('get_camera_metadata_size')
+        .clear_symbol_version('get_camera_metadata_vendor_id')
+        .clear_symbol_version('get_local_camera_metadata_tag_type')
+        .clear_symbol_version('update_camera_metadata_entry'),
     'system/lib64/libmicampostproc_client.so': blob_fixup()
-        .remove_needed('libhidltransport.so'),
+        .remove_needed('libhidltransport.so')
+        .clear_symbol_version('add_camera_metadata_entry')
+        .clear_symbol_version('allocate_copy_camera_metadata_checked')
+        .clear_symbol_version('find_camera_metadata_entry')
+        .clear_symbol_version('free_camera_metadata')
+        .clear_symbol_version('get_camera_metadata_size')
+        .clear_symbol_version('get_camera_metadata_vendor_id')
+        .clear_symbol_version('get_local_camera_metadata_tag_type')
+        .clear_symbol_version('update_camera_metadata_entry'),
     'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
         .apktool_patch('patches'),
 }  # fmt: skip
