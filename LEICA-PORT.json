@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/lolipuru/device_xiaomi_myron-miuicamera-leica",
+  "revision": "f927ca18d39385b83c143854eaa1bbee97ebda73",
+  "author": "lolipuru",
+  "blob_source": "Pudding OS4.0.2.0.XPCCNXM",
+  "retained": [
+    "OS4.0.8 camera overrides and 4K120",
+    "fence fix by NullCode1337",
+    "SurfaceTexture type guard by NullCode1337",
+    "Pro zoom timeout adapted from NullCode1337",
+    "local pushservice domain",
+    "Aperture absent from camera allowlist"
+  ],
+  "device_blob_fixups": {
+    "libmicamera_adapter.so": "8935a4171c85a7af7111403ba668cc78d88628b7",
+    "libmialgoengine_custom.so": "74bb8c9d733d81cd4f82180bb3f7c6560542366f"
+  },
+  "backups": "/home/xt0032rus/ROM/backups/myron-camera-20261216",
+  "validation": "All 19 upstream patches and adapted AOSP boolean fix applied; APK repacked successfully. Native/ROM build and device validation pending.",
+  "excluded_extra": "device_xiaomi_myron-extra: Bose/audio/thermal/Novatek not included in camera migration"
+}

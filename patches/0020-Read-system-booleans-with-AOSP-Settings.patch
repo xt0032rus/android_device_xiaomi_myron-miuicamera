@@ -1,0 +1,33 @@
+From: xt0032rus <andrey.denikin9@mail.com>
+Subject: [PATCH] Preserve AOSP boolean settings compatibility in Leica camera
+
+Adapted from the local volume-shutter fix b77ac8f.
+
+diff --git a/smali_classes11/hq/e.smali b/smali_classes11/hq/e.smali
+--- a/smali_classes11/hq/e.smali
++++ b/smali_classes11/hq/e.smali
+@@ -12,7 +12,7 @@
+     const/4 v1, 0x0
+ 
+     :try_start_0
+-    invoke-static {p0, v0, v1}, Landroid/provider/MiuiSettings$System;->getBoolean(Landroid/content/ContentResolver;Ljava/lang/String;Z)Z
++    invoke-static {p0, v0, v1}, Lhq/e;->getSystemBoolean(Landroid/content/ContentResolver;Ljava/lang/String;Z)Z
+ 
+     move-result p0
+     :try_end_0
+@@ -23,3 +23,15 @@
+     :catchall_0
+     return v1
+ .end method
++
++.method private static getSystemBoolean(Landroid/content/ContentResolver;Ljava/lang/String;Z)Z
++    .locals 1
++    invoke-static {p0, p1, p2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    move-result v0
++    if-eqz v0, :disabled
++    const/4 v0, 0x1
++    return v0
++    :disabled
++    const/4 v0, 0x0
++    return v0
++.end method
